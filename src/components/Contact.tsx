@@ -28,17 +28,15 @@ export default function Contact() {
         return;
       }
 
-      const response = await fetch(endpoint, {
+      // Submit to Google Apps Script Webhook
+      await fetch(endpoint, {
         method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(data),
-        headers: { "Content-Type": "application/json" },
       });
 
-      if (response.ok) {
-        setStatus("success");
-      } else {
-        setStatus("error");
-      }
+      setStatus("success");
     } catch (error) {
       console.error(error);
       setStatus("error");
