@@ -3,177 +3,121 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import Image from "next/image";
-import { Play, Pause, ArrowLeft, ArrowRight } from "lucide-react";
+import { Play, Pause, Sparkles, ArrowRight, Maximize2 } from "lucide-react";
+import { Button } from "./ui/button";
 import VideoModal from "./VideoModal";
 import { PortfolioVideo } from "@/data/portfolio";
 
 // =========================================================================
 // SAMPLE WORK STACKING SLIDES DATA
 // =========================================================================
-export const CLIENT_PROJECTS = [
+const CLIENT_PROJECTS = [
   {
     id: "client-01",
     client: "Sample #1",
-    category: "3D PRODUCT ANIMATION & REVEAL",
-    description:
-      "Replaced a high-cost physical studio film shoot with hyper-realistic CGI digital reveals, showcasing intricate diamond micro-refractions.",
+    category: "3D Product Animation & Reveal",
+    description: "Replaced a high-cost physical studio film shoot with hyper-realistic CGI digital reveals, showcasing intricate diamond micro-refractions.",
     badge: "SAMPLE #1",
     aspectRatio: "16:9",
+    /* SWAP VIDEO / THUMBNAIL URL HERE: */
     videoUrl: "/videos/jewelry-brand-ad.mp4",
     thumbnailUrl: "/images/thumb-jewelry-brand-ad.jpg",
-    tags: ["#3D Cinema", "#Product Animation"],
+    tags: ["3D Cinema", "Product Animation"],
   },
   {
     id: "client-02",
     client: "Sample #2",
-    category: "AI AVATAR & DIGITAL PRESENTER",
-    description:
-      "High-retention digital human spokesperson with realistic micro-expressions and synchronized multi-lingual articulation, engineered for conversion.",
+    category: "AI Avatar & Digital Presenter",
+    description: "High-retention digital human spokesperson with realistic micro-expressions and synchronized multi-lingual articulation, engineered for conversion.",
     badge: "SAMPLE #2",
     aspectRatio: "9:16",
+    /* SWAP VIDEO / THUMBNAIL URL HERE: */
     videoUrl: "/videos/avatar-ai-reel.mp4",
     thumbnailUrl: "/images/thumb-avatar-ai-reel.jpg",
-    tags: ["#Digital Avatar", "#AI Presenter"],
+    tags: ["Digital Avatar", "AI Presenter"],
   },
   {
     id: "client-03",
     client: "Sample #3",
-    category: "DIGITAL MACRO GEAR REVEAL",
-    description:
-      "Exploded-view mechanical movement animation highlighting sapphire crystal casing and internal caliber gears without disassembling physical prototypes.",
+    category: "Digital Macro Gear Reveal",
+    description: "Exploded-view mechanical movement animation highlighting sapphire crystal casing and internal caliber gears without disassembling physical prototypes.",
     badge: "SAMPLE #3",
     aspectRatio: "9:16",
+    /* SWAP VIDEO / THUMBNAIL URL HERE: */
     videoUrl: "/videos/client-reel-2.mp4",
     thumbnailUrl: "/images/thumb-client-reel-2.jpg",
-    tags: ["#Macro Optics", "#Exploded View"],
+    tags: ["Macro Optics", "Exploded View"],
   },
   {
     id: "client-04",
     client: "Sample #4",
-    category: "CINEMATIC AI COMMERCIAL FILM",
-    description:
-      "Synthesized cinematic mountain switchbacks and volumetric golden hour lighting, providing multi-format ad assets in days instead of months.",
+    category: "Cinematic AI Commercial Film",
+    description: "Synthesized cinematic mountain switchbacks and volumetric golden hour lighting, providing multi-format ad assets in days instead of months.",
     badge: "SAMPLE #4",
     aspectRatio: "16:9",
+    /* SWAP VIDEO / THUMBNAIL URL HERE: */
     videoUrl: "/videos/brand-reel-1.mp4",
     thumbnailUrl: "/images/thumb-brand-reel-1.jpg",
-    tags: ["#Commercial Film", "#Cinematic AI"],
+    tags: ["Commercial Film", "Cinematic AI"],
   },
 ];
 
 export default function ClientWorkStack() {
   const cardsContainerRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeModalVideo, setActiveModalVideo] = useState<PortfolioVideo | null>(null);
+  
+  // Single active playing video ID: only ONE video plays at a time across all samples
   const [currentlyPlayingId, setCurrentlyPlayingId] = useState<string | null>(null);
 
-  // Bind scroll directly to the cards container for stacking
+  // Bind scroll directly to the cards container so stacking begins exactly at card 0
   const { scrollYProgress } = useScroll({
     target: cardsContainerRef,
     offset: ["start start", "end end"],
   });
 
-  const navigateToCard = (targetIndex: number) => {
-    if (targetIndex >= 0 && targetIndex < CLIENT_PROJECTS.length) {
-      const el = cardRefs.current[targetIndex];
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    }
-  };
-
   return (
-    <section id="client-work" className="relative bg-[#050505] text-white overflow-hidden">
-      {/* 1. Ambient Background Lighting & Red Ribbon Shapes */}
-      <div className="absolute top-0 left-0 w-[550px] h-[450px] bg-[radial-gradient(circle_at_top_left,rgba(240,0,22,0.3)_0%,rgba(180,0,18,0.08)_50%,transparent_75%)] blur-[95px] pointer-events-none z-0" />
-      <div className="absolute top-0 left-0 w-96 h-80 opacity-40 pointer-events-none z-0">
-        <svg viewBox="0 0 320 240" fill="none" className="w-full h-full">
-          <path
-            d="M-30 0 C 80 80, 140 140, 320 60 L 320 0 Z"
-            fill="url(#sampleTopCurve)"
-          />
-          <defs>
-            <linearGradient id="sampleTopCurve" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#F00016" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="transparent" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-        </svg>
+    <section
+      id="client-work"
+      className="relative bg-[#050505] text-white"
+    >
+      {/* Section Anchor Header */}
+      <div className="container mx-auto px-6 pt-16 pb-8 border-b border-white/[0.06]">
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 max-w-6xl mx-auto">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141414] border border-white/10 text-xs font-mono uppercase tracking-[0.2em] text-[#F00016] mb-3">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>SAMPLE SHOWCASE</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
+              Sample <span className="text-gradient">Work</span>
+            </h2>
+          </div>
+          <p className="text-sm font-mono text-[#777] max-w-sm">
+            Scroll down to advance through full-screen production samples.
+          </p>
+        </div>
       </div>
 
-      <div className="absolute bottom-0 right-0 w-[550px] h-[450px] bg-[radial-gradient(ellipse_at_bottom_right,rgba(240,0,22,0.25)_0%,transparent_70%)] blur-[95px] pointer-events-none z-0" />
-      <div className="absolute bottom-0 right-0 w-96 h-80 opacity-40 pointer-events-none z-0">
-        <svg viewBox="0 0 320 240" fill="none" className="w-full h-full">
-          <path
-            d="M 340 240 C 240 160, 180 100, 0 180 L 0 240 Z"
-            fill="url(#sampleBottomCurve)"
-          />
-          <defs>
-            <linearGradient id="sampleBottomCurve" x1="1" y1="1" x2="0" y2="0">
-              <stop offset="0%" stopColor="#F00016" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="transparent" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      {/* =========================================================================
-          SECTION HEADER: Pill Badge, Sample Work Headline, Subtitle
-         ========================================================================= */}
-      <div className="container mx-auto px-6 pt-16 pb-10 text-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121212]/90 border border-white/10 text-xs font-mono text-[#ddd] mb-5 shadow-sm backdrop-blur-md"
-        >
-          <span className="w-2 h-2 rounded-full bg-[#F00016] animate-pulse" />
-          <span className="tracking-[0.2em] uppercase font-bold text-xs text-[#eaeaea]">
-            Sample Showcase
-          </span>
-        </motion.div>
-
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight mb-4 leading-[1.08]">
-          <span className="text-white">Sample </span>
-          <span className="text-[#F00016] drop-shadow-[0_0_35px_rgba(240,0,22,0.4)]">
-            Work
-          </span>
-        </h2>
-
-        <p className="text-base sm:text-lg text-[#999] max-w-2xl mx-auto leading-relaxed font-normal">
-          Scroll down to advance through full-screen production samples.
-        </p>
-      </div>
-
-      {/* =========================================================================
-          STACKING CARDS CANVAS
-         ========================================================================= */}
+      {/* Stacking Card Canvas */}
       <div ref={cardsContainerRef} className="relative">
         {CLIENT_PROJECTS.map((project, index) => (
-          <div
+          <ProjectCard
             key={project.id}
-            ref={(el) => {
-              cardRefs.current[index] = el;
+            project={project}
+            index={index}
+            total={CLIENT_PROJECTS.length}
+            scrollYProgress={scrollYProgress}
+            currentlyPlayingId={currentlyPlayingId}
+            onSetCurrentlyPlaying={setCurrentlyPlayingId}
+            onOpenModal={(videoData) => {
+              setCurrentlyPlayingId(null);
+              setActiveModalVideo(videoData);
             }}
-          >
-            <ProjectCard
-              project={project}
-              index={index}
-              total={CLIENT_PROJECTS.length}
-              scrollYProgress={scrollYProgress}
-              currentlyPlayingId={currentlyPlayingId}
-              onSetCurrentlyPlaying={setCurrentlyPlayingId}
-              onOpenModal={(videoData) => {
-                setCurrentlyPlayingId(null);
-                setActiveModalVideo(videoData);
-              }}
-              onNavigate={navigateToCard}
-            />
-          </div>
+          />
         ))}
       </div>
 
-      {/* Video Lightbox Modal */}
+      {/* Cinematic 4K Video Lightbox Modal */}
       <VideoModal
         video={activeModalVideo}
         isOpen={!!activeModalVideo}
@@ -191,7 +135,6 @@ function ProjectCard({
   currentlyPlayingId,
   onSetCurrentlyPlaying,
   onOpenModal,
-  onNavigate,
 }: {
   project: (typeof CLIENT_PROJECTS)[0];
   index: number;
@@ -200,22 +143,30 @@ function ProjectCard({
   currentlyPlayingId: string | null;
   onSetCurrentlyPlaying: (id: string | null) => void;
   onOpenModal: (video: PortfolioVideo) => void;
-  onNavigate: (index: number) => void;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const isPlaying = currentlyPlayingId === project.id;
+
   const range = [index * (1 / total), (index + 1) * (1 / total)];
   const isLast = index === total - 1;
 
-  // Gentle scale down as following card stacks over
-  const scale = useTransform(scrollYProgress, range, isLast ? [1, 1] : [1, 0.96]);
+  // Smooth subtle scale: card scales gently down to 0.96 as the next card slides over it
+  const scale = useTransform(
+    scrollYProgress,
+    range,
+    isLast ? [1, 1] : [1, 0.96]
+  );
 
-  // Soft dimming veil
-  const dimOverlay = useTransform(scrollYProgress, range, isLast ? [0, 0] : [0, 0.48]);
+  // Soft dimming veil: darkens the card underneath cleanly without transparency flickers
+  const dimOverlay = useTransform(
+    scrollYProgress,
+    range,
+    isLast ? [0, 0] : [0, 0.48]
+  );
 
-  // Single active video playback
+  // Single video player enforcement: play this video if active, pause if another video takes over
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -229,7 +180,7 @@ function ProjectCard({
     }
   }, [isPlaying]);
 
-  // Auto-pause when scrolled past
+  // Auto-pause video when the card is scrolled past / covered by the next card
   useEffect(() => {
     if (isLast) return;
     const threshold = (index + 0.75) / total;
@@ -275,119 +226,174 @@ function ProjectCard({
         style={{ scale }}
         className="w-full max-w-6xl h-[82vh] md:h-[84vh] rounded-3xl bg-[#0c0c0c] border border-white/10 shadow-2xl relative overflow-hidden flex flex-col lg:flex-row transform-gpu will-change-transform"
       >
-        {/* Progressive dimming veil */}
+        {/* Smooth progressive dimming veil when the card underneath is stacked over */}
         <motion.div
           style={{ opacity: dimOverlay }}
           className="absolute inset-0 bg-[#050505] pointer-events-none z-30"
         />
 
-        {/* =========================================================================
-            LEFT COLUMN: Project Details & Navigation Bar (Exact Reference Match)
-           ========================================================================= */}
-        <div className="w-full lg:w-5/12 p-6 sm:p-8 md:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/[0.08] relative z-20 bg-[#0c0c0c]">
-          {/* Top Metadata */}
-          <div>
+        {/* LEFT COLUMN: Project Details (Title, Description, Tags) - Hidden when playing, restored when paused/ended */}
+        <div className="w-full lg:w-5/12 p-6 sm:p-8 md:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/[0.08] relative z-20 bg-[#0c0c0c]">
+          <div
+            className={`transition-all duration-300 ${
+              isPlaying ? "opacity-0 pointer-events-none -translate-y-2" : "opacity-100 translate-y-0"
+            }`}
+          >
             <div className="flex items-center justify-between gap-4 mb-6">
               <span className="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[#F00016]">
-                SAMPLE 0{index + 1} / 0{total}
+                SAMPLE 0{index + 1} // 0{total}
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-mono tracking-wider bg-[#181818] border border-white/10 text-[#aaa]">
+              <span className="px-2.5 py-0.5 rounded text-[10px] font-mono tracking-wider bg-white/5 border border-white/10 text-[#aaa]">
                 {project.badge}
               </span>
             </div>
 
-            {/* Title with small red underline */}
-            <h3 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mb-2">
+            {/* Title */}
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight mb-2">
               {project.client}
             </h3>
-            <div className="w-8 h-[2.5px] bg-[#F00016] rounded-full mb-4 shadow-[0_0_8px_#F00016]" />
 
-            {/* Category */}
-            <p className="text-xs sm:text-sm font-mono font-bold text-[#F00016] uppercase tracking-[0.18em] mb-4">
+            <p className="text-xs sm:text-sm font-mono text-[#FF334B] uppercase tracking-wider mb-6">
               {project.category}
             </p>
 
             {/* Description */}
-            <p className="text-sm sm:text-base text-[#999] leading-relaxed mb-6 font-normal">
+            <p className="text-xs sm:text-sm text-[#888] leading-relaxed mb-6">
               {project.description}
             </p>
 
-            {/* Tags Row */}
-            <div className="flex flex-wrap items-center gap-2 mb-6">
+            {/* Clean Relevant Hashtags */}
+            <div className="flex flex-wrap gap-2 mb-4">
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1.5 rounded-full bg-[#141414] border border-white/10 text-xs font-mono text-[#bbb]"
+                  className="px-2.5 py-1 rounded-lg bg-black/50 border border-white/5 text-[11px] font-mono text-[#aaa]"
                 >
-                  {tag}
+                  #{tag}
                 </span>
               ))}
             </div>
           </div>
 
-          {/* Bottom Navigation Bar: (←) | Progress Bar | (→) */}
-          <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between">
-            {/* Previous Arrow Button */}
-            <button
-              onClick={() => onNavigate(index - 1)}
-              disabled={index === 0}
-              aria-label="Previous sample"
-              className="w-10 h-10 rounded-full border border-white/20 hover:border-[#F00016] bg-[#141414] hover:bg-[#1c1c1c] disabled:opacity-30 disabled:hover:border-white/20 flex items-center justify-center text-white cursor-pointer transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-            </button>
-
-            {/* Thin Progress Bar */}
-            <div className="flex-1 h-[2px] bg-white/10 mx-5 relative overflow-hidden rounded-full">
-              <div
-                className="h-full bg-[#F00016] shadow-[0_0_8px_#F00016] transition-all duration-300"
-                style={{ width: `${((index + 1) / total) * 100}%` }}
-              />
+          {/* Persistent Mini Playback Bar if playing */}
+          {isPlaying && (
+            <div className="py-4 my-auto flex items-center justify-between bg-black/60 border border-[#F00016]/30 rounded-2xl p-4 shadow-lg">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#F00016] animate-ping" />
+                <span className="text-xs font-mono text-white font-medium">Playing Video Sample</span>
+              </div>
+              <button
+                onClick={togglePlay}
+                className="text-xs font-mono text-[#FF334B] hover:text-white hover:underline cursor-pointer transition-colors"
+              >
+                Pause & Restore Info
+              </button>
             </div>
+          )}
 
-            {/* Next Arrow Button */}
-            <button
-              onClick={() => onNavigate(index + 1)}
-              disabled={index === total - 1}
-              aria-label="Next sample"
-              className="w-10 h-10 rounded-full border border-white/20 hover:border-[#F00016] bg-[#141414] hover:bg-[#1c1c1c] disabled:opacity-30 disabled:hover:border-white/20 flex items-center justify-center text-white cursor-pointer transition-colors"
+          {/* Action CTAs */}
+          <div className="pt-4 border-t border-white/[0.08] flex items-center gap-3">
+            <Button
+              onClick={togglePlay}
+              className="bg-[#F00016] hover:bg-[#D00013] text-white font-semibold text-xs py-5 px-6 rounded-xl flex items-center gap-2 group transition-all cursor-pointer"
             >
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              {isPlaying ? (
+                <>
+                  <Pause className="w-3.5 h-3.5 fill-white" />
+                  <span>Pause Video</span>
+                </>
+              ) : (
+                <>
+                  <Play className="w-3.5 h-3.5 fill-white" />
+                  <span>Play Sample Reel</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </>
+              )}
+            </Button>
+
+            <Button
+              onClick={handleOpenModal}
+              variant="outline"
+              size="sm"
+              title="Open in Cinema Lightbox"
+              className="bg-black/40 border-white/10 hover:border-white/30 text-[#aaa] hover:text-white text-xs py-5 px-4 rounded-xl flex items-center gap-1.5 cursor-pointer"
+            >
+              <Maximize2 className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Cinema 4K</span>
+            </Button>
           </div>
         </div>
 
-        {/* =========================================================================
-            RIGHT COLUMN: Video Showcase with Bright Red Circular Play Button
-           ========================================================================= */}
-        <div className="w-full lg:w-7/12 relative bg-black flex items-center justify-center overflow-hidden">
-          {/* Video element */}
+        {/* RIGHT COLUMN: Interactive Media Player */}
+        <div
+          onClick={togglePlay}
+          className="w-full lg:w-7/12 relative h-64 lg:h-full bg-[#050505] overflow-hidden cursor-pointer group"
+        >
+          {/* Active Video Player */}
           <video
             ref={videoRef}
             src={project.videoUrl}
             poster={project.thumbnailUrl}
+            loop
             playsInline
             preload="metadata"
             className="w-full h-full object-cover"
-            onPlay={() => onSetCurrentlyPlaying(project.id)}
-            onPause={() => {
-              if (isPlaying) onSetCurrentlyPlaying(null);
+            onPlay={() => {
+              if (currentlyPlayingId !== project.id) {
+                onSetCurrentlyPlaying(project.id);
+              }
             }}
-            onEnded={() => onSetCurrentlyPlaying(null)}
+            onPause={() => {
+              if (currentlyPlayingId === project.id) {
+                onSetCurrentlyPlaying(null);
+              }
+            }}
+            onEnded={() => {
+              if (currentlyPlayingId === project.id) {
+                onSetCurrentlyPlaying(null);
+              }
+            }}
           />
 
-          {/* Centered Circular Red Play Button */}
-          <button
-            onClick={togglePlay}
-            aria-label={isPlaying ? "Pause Video" : "Play Video"}
-            className="absolute z-20 w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-[#F00016] hover:bg-[#D00013] text-white flex items-center justify-center shadow-[0_0_30px_rgba(240,0,22,0.65)] hover:scale-110 active:scale-95 transition-all cursor-pointer"
+          {/* Thumbnail Image (Fades out when playing) */}
+          <div
+            className={`absolute inset-0 transition-opacity duration-300 pointer-events-none ${
+              isPlaying ? "opacity-0" : "opacity-100"
+            }`}
           >
-            {isPlaying ? (
-              <Pause className="w-6 h-6 fill-white text-white" />
-            ) : (
-              <Play className="w-6 h-6 fill-white text-white ml-1" />
-            )}
-          </button>
+            <Image
+              src={project.thumbnailUrl}
+              alt={project.client}
+              fill
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              priority={index === 0}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/30" />
+          </div>
+
+          {/* Center Play Indicator (When Paused) */}
+          {!isPlaying && (
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-16 h-16 rounded-full bg-[#F00016] text-white flex items-center justify-center shadow-2xl shadow-[#F00016]/40 transform group-hover:scale-110 transition-transform duration-300">
+                <Play className="w-7 h-7 ml-1 fill-white" />
+              </div>
+            </div>
+          )}
+
+          {/* Bottom HUD metadata - Hidden while playing */}
+          <div
+            className={`absolute bottom-5 left-5 right-5 flex items-center justify-between text-xs font-mono text-white/80 pointer-events-none transition-opacity duration-300 ${
+              isPlaying ? "opacity-0" : "opacity-100"
+            }`}
+          >
+            <span className="px-2.5 py-1 rounded bg-black/70 backdrop-blur-md border border-white/10">
+              4K MASTER // PRORES AI
+            </span>
+            <span className="text-[#aaa] hidden sm:inline-block">
+              CLICK TO PLAY
+            </span>
+          </div>
         </div>
       </motion.div>
     </div>
