@@ -74,10 +74,10 @@ export default function Navbar() {
           >
             <div className="relative flex items-center justify-center">
               <Image
-                src="/images/manify-logo-mark.png"
+                src="/images/logo.png"
                 alt="Manify Media Logo"
-                width={36}
-                height={26}
+                width={42}
+                height={30}
                 className="w-auto h-7 sm:h-8 object-contain transition-transform duration-300 group-hover:scale-105"
                 priority
               />
