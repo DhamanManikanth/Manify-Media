@@ -18,7 +18,7 @@ const NAV_LINKS = [
   { href: "#services", label: "Services", hasDropdown: true },
   { href: "/about", label: "About" },
   { href: "#pricing", label: "Pricing", hasDropdown: true },
-  { href: "#process", label: "Insights" },
+  { href: "/insights", label: "Insights" },
 ];
 
 export default function Navbar({ activeTab = "Home" }: NavbarProps) {
