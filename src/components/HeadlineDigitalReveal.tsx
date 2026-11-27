@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import GeometricBlockBackground from "./GeometricBlockBackground";
 
 const ROTATING_WORDS = [
   "Cost.",
@@ -12,7 +11,7 @@ const ROTATING_WORDS = [
 export default function HeadlineDigitalReveal() {
   // Typewriter + backspace state
   const [wordIndex, setWordIndex] = useState(0);
-  const [currentText, setCurrentText] = useState("");
+  const [currentText, setCurrentText] = useState("Cost.");
   const [isDeleting, setIsDeleting] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(true);
 
@@ -25,11 +24,11 @@ export default function HeadlineDigitalReveal() {
       if (currentText.length < targetWord.length) {
         timeout = setTimeout(() => {
           setCurrentText(targetWord.slice(0, currentText.length + 1));
-        }, 75);
+        }, 80);
       } else {
         timeout = setTimeout(() => {
           setIsDeleting(true);
-        }, 2200);
+        }, 2600);
       }
     } else {
       if (currentText.length > 0) {
@@ -54,24 +53,19 @@ export default function HeadlineDigitalReveal() {
   }, []);
 
   return (
-    <div className="relative w-full max-w-5xl mx-auto py-6 px-2 select-none group">
-      {/* Subtle Floating Geometric Blocks */}
-      <GeometricBlockBackground />
-
-      {/* Main Headline with Typewriter Backspace Rotation */}
-      <h1 className="relative z-10 text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-black tracking-tight leading-[1.08] text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">
-        <span className="block mb-2 text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">
-          Cinema-Grade Brand Videos
-        </span>
-        <span className="block text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-[#f0f0f0] drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)]">
+    <div className="relative w-full text-left select-none">
+      <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.2rem] xl:text-[4.75rem] font-black tracking-tight leading-[1.05] text-white">
+        <span className="block text-white">Cinema-Grade</span>
+        <span className="block text-white">Brand Videos</span>
+        <span className="block text-white">
           at a Fraction of the{" "}
           <span className="inline-block relative">
-            <span className="text-gradient drop-shadow-[0_0_30px_rgba(240,0,22,0.6)]">
+            <span className="text-[#F00016] drop-shadow-[0_0_35px_rgba(240,0,22,0.5)]">
               {currentText}
             </span>
             {/* Pulsing red playhead cursor */}
             <span
-              className={`inline-block ml-1 w-[3px] h-[0.85em] align-middle bg-[#F00016] shadow-[0_0_12px_#F00016] transition-opacity duration-100 ${
+              className={`inline-block ml-1 w-[3px] h-[0.82em] align-middle bg-[#F00016] shadow-[0_0_12px_#F00016] transition-opacity duration-100 ${
                 cursorVisible ? "opacity-100" : "opacity-0"
               }`}
             />
