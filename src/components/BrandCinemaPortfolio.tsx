@@ -187,6 +187,7 @@ export default function BrandCinemaPortfolio({ isPage = false }: BrandCinemaPort
             alt="Cinema Camera Rig with Red Rim Light"
             fill
             priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-contain object-right-top"
           />
           {/* Fading Gradients to melt seamlessly into dark black */}
