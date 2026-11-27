@@ -16,7 +16,7 @@ const NAV_LINKS = [
   { href: "#why-ai", label: "Why Us" },
   { href: "/work", label: "Our Work" },
   { href: "#services", label: "Services", hasDropdown: true },
-  { href: "#about", label: "About" },
+  { href: "/about", label: "About" },
   { href: "#pricing", label: "Pricing", hasDropdown: true },
   { href: "#process", label: "Insights" },
 ];
