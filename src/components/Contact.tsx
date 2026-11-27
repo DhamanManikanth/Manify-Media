@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { Button } from "./ui/button";
 import { Sparkles, CheckCircle2, Send, MessageCircle, Mail, ArrowRight } from "lucide-react";
 import ScrollPop from "./ScrollPop";
-import { audio } from "@/lib/audioManager";
 import MagneticButton from "./ui/MagneticButton";
 
 export default function Contact() {
@@ -13,7 +12,6 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    audio.playClick();
     setStatus("submitting");
 
     const formData = new FormData(e.currentTarget);
@@ -26,7 +24,6 @@ export default function Contact() {
         // Fallback simulation
         setTimeout(() => {
           setStatus("success");
-          audio.playClick();
         }, 1200);
         return;
       }
@@ -39,7 +36,6 @@ export default function Contact() {
 
       if (response.ok) {
         setStatus("success");
-        audio.playClick();
       } else {
         setStatus("error");
       }
@@ -74,11 +70,10 @@ export default function Contact() {
             {/* Quick Action Channels: WhatsApp & Direct Email */}
             <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
               <a
-                href="https://wa.me/919392812239?text=Hi%20Manify%20Media%2C%20I%20want%20to%20build%20my%20next%20video%20with%20AI"
+                href="https://wa.me/918374313752?text=Hi%20Manify%20Media%2C%20I%20want%20to%20build%20my%20next%20video%20with%20AI"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => audio.playClick()}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#25D366]/15 border border-[#25D366]/40 text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all text-xs font-mono font-bold shadow-lg shadow-[#25D366]/10"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#25D366]/15 border border-[#25D366]/40 text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all text-xs font-mono font-bold shadow-lg shadow-[#25D366]/10 cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Chat on WhatsApp (Instant Response)</span>
@@ -86,8 +81,7 @@ export default function Contact() {
 
               <a
                 href="mailto:manifymedia09@gmail.com?subject=AI%20Video%20Production%20Inquiry"
-                onClick={() => audio.playClick()}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/5 border border-white/10 text-[#bbb] hover:text-white hover:border-[#F00016]/50 transition-all text-xs font-mono font-bold"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/5 border border-white/10 text-[#bbb] hover:text-white hover:border-[#F00016]/50 transition-all text-xs font-mono font-bold cursor-pointer"
               >
                 <Mail className="w-4 h-4 text-[#F00016]" />
                 <span>manifymedia09@gmail.com</span>
@@ -111,11 +105,10 @@ export default function Contact() {
             </p>
             <Button
               onClick={() => {
-                audio.playClick();
                 setStatus("idle");
               }}
               variant="outline"
-              className="border-white/15 bg-[#141414] hover:border-[#F00016]/50 text-white"
+              className="border-white/15 bg-[#141414] hover:border-[#F00016]/50 text-white cursor-pointer"
             >
               Submit Another Inquiry
             </Button>
@@ -143,7 +136,6 @@ export default function Contact() {
                     id="name"
                     name="name"
                     type="text"
-                    onFocus={() => audio.playHoverTick()}
                     className="w-full bg-[#101010] border border-[#262626] rounded-xl px-4 py-3.5 text-white placeholder:text-[#555] focus:outline-none focus:border-[#F00016] transition-all text-sm font-mono"
                     placeholder="e.g. Dhaman Goli"
                   />
@@ -159,7 +151,6 @@ export default function Contact() {
                     id="email"
                     name="email"
                     type="email"
-                    onFocus={() => audio.playHoverTick()}
                     className="w-full bg-[#101010] border border-[#262626] rounded-xl px-4 py-3.5 text-white placeholder:text-[#555] focus:outline-none focus:border-[#F00016] transition-all text-sm font-mono"
                     placeholder="e.g. founder@yourbrand.com"
                   />
@@ -177,7 +168,6 @@ export default function Contact() {
                     id="brand"
                     name="brand"
                     type="text"
-                    onFocus={() => audio.playHoverTick()}
                     className="w-full bg-[#101010] border border-[#262626] rounded-xl px-4 py-3.5 text-white placeholder:text-[#555] focus:outline-none focus:border-[#F00016] transition-all text-sm font-mono"
                     placeholder="e.g. Your Brand or App Name"
                   />
@@ -192,7 +182,6 @@ export default function Contact() {
                     required
                     id="budgetRange"
                     name="budgetRange"
-                    onFocus={() => audio.playHoverTick()}
                     className="w-full bg-[#101010] border border-[#262626] rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#F00016] transition-all text-sm font-mono"
                   >
                     <option value="₹1,200 – ₹5,000">₹1,200 – ₹5,000 (1-3 Test Reels)</option>
@@ -213,7 +202,6 @@ export default function Contact() {
                   id="message"
                   name="message"
                   rows={4}
-                  onFocus={() => audio.playHoverTick()}
                   className="w-full bg-[#101010] border border-[#262626] rounded-xl px-4 py-3.5 text-white placeholder:text-[#555] focus:outline-none focus:border-[#F00016] transition-all resize-none text-sm font-mono"
                   placeholder="Describe your product, desired video style (reel, 3D reveal, commercial), target timeline, or reference links..."
                 />
@@ -224,8 +212,7 @@ export default function Contact() {
                   <Button
                     disabled={status === "submitting"}
                     size="lg"
-                    onMouseEnter={() => audio.playHoverTick()}
-                    className="w-full bg-[#F00016] text-white hover:bg-[#D00013] text-base font-bold py-6 disabled:opacity-70 shadow-xl shadow-[#F00016]/30 transition-all flex items-center justify-center gap-2 group"
+                    className="w-full bg-[#F00016] text-white hover:bg-[#D00013] text-base font-bold py-6 disabled:opacity-70 shadow-xl shadow-[#F00016]/30 transition-all flex items-center justify-center gap-2 group cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
                     <span>{status === "submitting" ? "Transmitting Brief..." : "Submit Proposal Brief"}</span>
