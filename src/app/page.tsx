@@ -11,7 +11,6 @@ import BrandCinemaPortfolio from "@/components/BrandCinemaPortfolio";
 import IdeationProcess from "@/components/IdeationProcess";
 import ClipPathScrollReveal from "@/components/ClipPathScrollReveal";
 import SectionPortal from "@/components/SectionPortal";
-import BrandAds from "@/components/BrandAds";
 import AnimeAnimation from "@/components/AnimeAnimation";
 import EducationalServices from "@/components/EducationalServices";
 import EducationalGallery from "@/components/EducationalGallery";
@@ -51,13 +50,8 @@ export default function Home() {
       {/* 6. Long-Form Brand Cinema Portfolio Showcase */}
       <BrandCinemaPortfolio />
 
-      {/* Secondary Commercial Showcase */}
-      <SectionPortal chapterNumber="07 // STAGE" chapterTag="AI BRAND CINEMA">
-        <BrandAds />
-      </SectionPortal>
-
       {/* 2D Anime Motion (3 videos in a row + Digital Matrix Scanline & Scramble Reveal) */}
-      <SectionPortal chapterNumber="08 // STAGE" chapterTag="ANIME & 2D MOTION">
+      <SectionPortal chapterNumber="07 // STAGE" chapterTag="ANIME & 2D MOTION">
         <AnimeAnimation />
       </SectionPortal>
 
@@ -65,13 +59,13 @@ export default function Home() {
       <WhyChooseAI />
 
       {/* EdTech & Visual Education */}
-      <SectionPortal chapterNumber="09 // STAGE" chapterTag="VISUAL EDUCATION">
+      <SectionPortal chapterNumber="08 // STAGE" chapterTag="VISUAL EDUCATION">
         <EducationalServices />
         <EducationalGallery />
       </SectionPortal>
 
       {/* Multilingual Reach */}
-      <SectionPortal chapterNumber="10 // STAGE" chapterTag="MULTILINGUAL SCALE">
+      <SectionPortal chapterNumber="09 // STAGE" chapterTag="MULTILINGUAL SCALE">
         <MultilingualServices />
       </SectionPortal>
 
@@ -87,7 +81,7 @@ export default function Home() {
       <Pricing />
 
       {/* Leadership & Story */}
-      <SectionPortal chapterNumber="13 // STAGE" chapterTag="LEADERSHIP & STORY">
+      <SectionPortal chapterNumber="10 // STAGE" chapterTag="LEADERSHIP & STORY">
         <Founders />
       </SectionPortal>
 
