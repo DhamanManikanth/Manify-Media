@@ -16,7 +16,7 @@ import AnimeAnimation from "@/components/AnimeAnimation";
 import EducationalServices from "@/components/EducationalServices";
 import EducationalGallery from "@/components/EducationalGallery";
 import MultilingualServices from "@/components/MultilingualServices";
-import PostersGallery from "@/components/PostersGallery";
+import PostersShowcase from "@/components/PostersShowcase";
 import Pricing from "@/components/Pricing";
 import Founders from "@/components/Founders";
 import Contact from "@/components/Contact";
@@ -76,9 +76,7 @@ export default function Home() {
       </SectionPortal>
 
       {/* Creative Posters & Brand Identity */}
-      <SectionPortal chapterNumber="11 // STAGE" chapterTag="CREATIVE POSTERS & DESIGN">
-        <PostersGallery />
-      </SectionPortal>
+      <PostersShowcase />
 
       {/* 7. Our Ideation Process: Placed AFTER Posters with Scroll-Triggered CSS Clip-Path & GSAP Reveal */}
       <ClipPathScrollReveal shape="polygon">

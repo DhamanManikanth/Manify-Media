@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 import { Button } from "./ui/button";
 import HeadlineDigitalReveal from "./HeadlineDigitalReveal";
-import HeroFilmReel from "./HeroFilmReel";
+import HeroFilmStrip3D from "./HeroFilmStrip3D";
 
 export default function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -17,21 +17,19 @@ export default function Hero() {
       className="relative min-h-screen pt-28 pb-12 lg:pt-36 lg:pb-16 flex flex-col justify-between bg-[#050505] text-white overflow-hidden"
     >
       {/* 1. Top-Right Vivid Crimson Ambient Back-Glow */}
-      <div className="absolute -top-32 -right-32 w-[650px] h-[650px] bg-[radial-gradient(circle_at_center,rgba(240,0,22,0.38)_0%,rgba(180,0,18,0.12)_45%,transparent_75%)] blur-[90px] pointer-events-none z-0" />
+      <div className="absolute -top-32 -right-28 w-[650px] h-[650px] bg-[radial-gradient(circle_at_center,rgba(240,0,22,0.42)_0%,rgba(180,0,18,0.14)_45%,transparent_75%)] blur-[95px] pointer-events-none z-0" />
 
-      {/* 2. Bottom-Left Soft Ambient Crimson Wave Glow */}
-      <div className="absolute -bottom-24 -left-24 w-[550px] h-[450px] bg-[radial-gradient(ellipse_at_bottom_left,rgba(240,0,22,0.22)_0%,rgba(180,0,18,0.06)_50%,transparent_75%)] blur-[100px] pointer-events-none z-0" />
-
-      {/* Decorative Bottom-Left Wave Ribbon Accent */}
-      <div className="absolute -bottom-8 -left-8 w-80 h-36 opacity-35 pointer-events-none z-0">
-        <svg viewBox="0 0 320 140" fill="none" className="w-full h-full">
+      {/* 2. Bottom-Left Curved Red Shape & Ambient Wave Glow */}
+      <div className="absolute -bottom-24 -left-20 w-[550px] h-[450px] bg-[radial-gradient(ellipse_at_bottom_left,rgba(240,0,22,0.25)_0%,rgba(180,0,18,0.08)_50%,transparent_75%)] blur-[100px] pointer-events-none z-0" />
+      <div className="absolute -bottom-6 -left-6 w-88 h-40 opacity-40 pointer-events-none z-0">
+        <svg viewBox="0 0 340 150" fill="none" className="w-full h-full">
           <path
-            d="M-20 140 C 60 70, 140 110, 340 10 L 340 140 Z"
-            fill="url(#bottomRedCurve)"
+            d="M-30 150 C 60 75, 150 115, 360 15 L 360 150 Z"
+            fill="url(#curvedRedShape)"
           />
           <defs>
-            <linearGradient id="bottomRedCurve" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#F00016" stopOpacity="0.45" />
+            <linearGradient id="curvedRedShape" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#F00016" stopOpacity="0.5" />
               <stop offset="100%" stopColor="transparent" stopOpacity="0" />
             </linearGradient>
           </defs>
@@ -45,7 +43,7 @@ export default function Hero() {
               LEFT COLUMN: Brand Positioning, Headline, CTAs, and Stats
              ========================================================================= */}
           <div className="lg:col-span-7 xl:col-span-7 flex flex-col items-start text-left">
-            {/* Top Status Capsule Pill */}
+            {/* Top Status Capsule Pill ("AI Creative Production Studio" with red dot) */}
             <motion.div
               initial={{ opacity: 0, y: -14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -56,7 +54,7 @@ export default function Hero() {
               <span className="tracking-wide">AI Creative Production Studio</span>
             </motion.div>
 
-            {/* Left-Aligned Headline with Typewriter Backspace Rotation */}
+            {/* Left-Aligned Headline */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -66,7 +64,7 @@ export default function Hero() {
               <HeadlineDigitalReveal />
             </motion.div>
 
-            {/* Clean Subtitle Description */}
+            {/* Subtitle Description */}
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -107,7 +105,7 @@ export default function Hero() {
               </Link>
             </motion.div>
 
-            {/* Production Stats / Social Proof Strip (500+ | 100+ | 99%) */}
+            {/* Production Stats Row: Honest verified studio metrics */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -115,18 +113,18 @@ export default function Hero() {
               className="flex items-center gap-6 sm:gap-8 pt-2"
             >
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">500+</div>
+                <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">5+</div>
                 <div className="text-xs text-[#777] font-medium mt-1">Projects Delivered</div>
               </div>
               <div className="w-[1px] h-10 bg-white/10" />
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">100+</div>
-                <div className="text-xs text-[#777] font-medium mt-1">Happy Clients</div>
+                <div className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">AI-Powered</div>
+                <div className="text-xs text-[#777] font-medium mt-1">Production</div>
               </div>
               <div className="w-[1px] h-10 bg-white/10" />
               <div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">99%</div>
-                <div className="text-xs text-[#777] font-medium mt-1">Client Satisfaction</div>
+                <div className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Fast</div>
+                <div className="text-xs text-[#777] font-medium mt-1">Turnaround</div>
               </div>
             </motion.div>
           </div>
@@ -135,24 +133,24 @@ export default function Hero() {
               RIGHT COLUMN: The 3D Curved 35mm Film Strip Reel
              ========================================================================= */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.92, x: 30 }}
+            initial={{ opacity: 0, scale: 0.94, x: 25 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
             className="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end relative w-full"
           >
-            <HeroFilmReel />
+            <HeroFilmStrip3D />
           </motion.div>
         </div>
       </div>
 
-      {/* 4. Bottom "Scroll to explore" Indicator with Animated Mouse */}
+      {/* 4. Bottom "Scroll to explore" with Small Mouse Icon (Centered) */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.8, duration: 0.8 }}
         className="flex flex-col items-center justify-center pt-6 pb-2 text-center z-10 pointer-events-none"
       >
-        <span className="text-[11px] text-[#666] tracking-widest uppercase mb-2 font-mono">
+        <span className="text-[11px] text-[#777] tracking-wider mb-2 font-mono">
           Scroll to explore
         </span>
         <div className="w-5 h-8 rounded-full border border-white/20 flex justify-center pt-1.5 shadow-sm">
