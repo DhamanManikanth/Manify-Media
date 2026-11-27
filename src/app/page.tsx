@@ -7,7 +7,7 @@ import ClientWorkStack from "@/components/ClientWorkStack";
 import CostCalculator from "@/components/CostCalculator";
 import VerticalVideoReveal from "@/components/VerticalVideoReveal";
 import PinnedShowcase from "@/components/scroll/PinnedShowcase";
-import LongVideoRail from "@/components/LongVideoRail";
+import BrandCinemaPortfolio from "@/components/BrandCinemaPortfolio";
 import IdeationProcess from "@/components/IdeationProcess";
 import ClipPathScrollReveal from "@/components/ClipPathScrollReveal";
 import SectionPortal from "@/components/SectionPortal";
@@ -48,8 +48,8 @@ export default function Home() {
       {/* Pinned Scrubbed Section: 3-Phase Neural Pipeline */}
       <PinnedShowcase />
 
-      {/* 6. Long Videos: Horizontal Draggable Rail (Inertia Drag, Hover Preview & Lightbox) */}
-      <LongVideoRail />
+      {/* 6. Long-Form Brand Cinema Portfolio Showcase */}
+      <BrandCinemaPortfolio />
 
       {/* Secondary Commercial Showcase */}
       <SectionPortal chapterNumber="07 // STAGE" chapterTag="AI BRAND CINEMA">

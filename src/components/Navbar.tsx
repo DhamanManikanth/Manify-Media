@@ -5,19 +5,23 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { scrollToTop } from "@/lib/scrollToTop";
-import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
+import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
+
+interface NavbarProps {
+  activeTab?: string;
+}
 
 const NAV_LINKS = [
   { href: "/", label: "Home", isHome: true },
   { href: "#why-ai", label: "Why Us" },
-  { href: "#client-work", label: "Our Work" },
+  { href: "/work", label: "Our Work" },
   { href: "#services", label: "Services", hasDropdown: true },
   { href: "#about", label: "About" },
   { href: "#pricing", label: "Pricing", hasDropdown: true },
   { href: "#process", label: "Insights" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ activeTab = "Home" }: NavbarProps) {
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -87,43 +91,47 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Center Nav Links with Active Red Underline on Home */}
+          {/* Center Nav Links with Active Red Underline */}
           <nav className="hidden lg:flex items-center gap-8 relative">
-            {NAV_LINKS.map((link, idx) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={link.isHome ? handleLogoClick : () => setMobileMenuOpen(false)}
-                onMouseEnter={() => setHoveredIdx(idx)}
-                onMouseLeave={() => setHoveredIdx(null)}
-                className={`relative py-1 text-sm font-medium transition-colors flex items-center gap-1.5 ${
-                  link.isHome
-                    ? "text-white"
-                    : "text-[#bbb] hover:text-white"
-                }`}
-              >
-                <span>{link.label}</span>
-                {link.hasDropdown && (
-                  <ChevronDown className="w-3.5 h-3.5 text-[#888] -ml-0.5" />
-                )}
+            {NAV_LINKS.map((link, idx) => {
+              const isActive = link.label === activeTab || (activeTab === "Home" && link.isHome);
 
-                {/* Permanent clean red underline on Home when not hovering another link */}
-                {link.isHome && hoveredIdx === null && (
-                  <div className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-[#F00016] rounded-full shadow-[0_0_8px_rgba(240,0,22,0.8)]" />
-                )}
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={link.isHome ? handleLogoClick : () => setMobileMenuOpen(false)}
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  onMouseLeave={() => setHoveredIdx(null)}
+                  className={`relative py-1 text-sm font-medium transition-colors flex items-center gap-1.5 ${
+                    isActive
+                      ? "text-white"
+                      : "text-[#bbb] hover:text-white"
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  {link.hasDropdown && (
+                    <ChevronDown className="w-3.5 h-3.5 text-[#888] -ml-0.5" />
+                  )}
 
-                {hoveredIdx === idx && (
-                  <motion.div
-                    layoutId="navbar-hover-underline"
-                    className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-[#F00016] rounded-full shadow-[0_0_8px_rgba(240,0,22,0.8)]"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
-              </Link>
-            ))}
+                  {/* Permanent clean red underline on active link when not hovering another link */}
+                  {isActive && hoveredIdx === null && (
+                    <div className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-[#F00016] rounded-full shadow-[0_0_8px_rgba(240,0,22,0.8)]" />
+                  )}
+
+                  {hoveredIdx === idx && (
+                    <motion.div
+                      layoutId="navbar-hover-underline"
+                      className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-[#F00016] rounded-full shadow-[0_0_8px_rgba(240,0,22,0.8)]"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Right Action: "Let's Talk ↗" Outlined Pill Button + Mobile Hamburger */}
+          {/* Right Action: "Let's Talk →" Outlined Pill Button + Mobile Hamburger */}
           <div className="flex items-center gap-3">
             <Link
               href="#contact"
@@ -131,7 +139,7 @@ export default function Navbar() {
               className="hidden sm:inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-white/30 hover:border-white bg-transparent hover:bg-white/[0.04] text-white text-xs sm:text-sm font-medium tracking-wide transition-all duration-200 cursor-pointer"
             >
               <span>Let's Talk</span>
-              <ArrowUpRight className="w-4 h-4 text-white" />
+              <ArrowRight className="w-4 h-4 text-white" />
             </Link>
 
             {/* Mobile Hamburger Menu Toggle */}
@@ -174,7 +182,7 @@ export default function Navbar() {
               className="w-full mt-2 py-3 rounded-full border border-white/40 text-center text-white font-semibold flex items-center justify-center gap-2"
             >
               <span>Let's Talk</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
         )}

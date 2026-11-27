@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
 import { PortfolioVideo } from "@/data/portfolio";
-import { soundFx } from "@/lib/sound";
 
 interface VideoModalProps {
   video: PortfolioVideo | null;
@@ -21,7 +20,6 @@ export default function VideoModal({ video, isOpen, onClose }: VideoModalProps) 
       if (e.key === "Escape") onClose();
     };
     if (isOpen) {
-      soundFx.playSmoothWhoosh(0.025);
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
     } else {
