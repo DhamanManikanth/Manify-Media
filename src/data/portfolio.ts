@@ -219,5 +219,49 @@ export const clientVideos: PortfolioVideo[] = [
     thumbnailUrl: "/images/thumb-client-video-3.jpg",
     aspectRatio: "9:16",
     languages: ["English"]
+  },
+  {
+    id: "client-004",
+    title: "School AI Commercial — Campaign I",
+    description: "AI-crafted educational institution commercial designed for high-trust enrollment and parent engagement.",
+    category: "Client Work",
+    videoUrl: "/videos/School%20AI%20Ad.mp4",
+    thumbnailUrl: "/images/thumb-school-ai-ad-1.jpg",
+    aspectRatio: "16:9",
+    duration: "1:04",
+    languages: ["English"]
+  },
+  {
+    id: "client-005",
+    title: "School AI Commercial — Campaign II",
+    description: "Cinematic AI storytelling showcasing modern learning environments and campus vision.",
+    category: "Client Work",
+    videoUrl: "/videos/School%20AI%20Ad%232.mp4",
+    thumbnailUrl: "/images/thumb-school-ai-ad-2.jpg",
+    aspectRatio: "16:9",
+    duration: "1:10",
+    languages: ["English"]
+  },
+  {
+    id: "client-006",
+    title: "Adbranzia Brand Campaign #1",
+    description: "High-retention vertical client commercial engineered for social media reach and brand growth.",
+    category: "Client Work",
+    videoUrl: "/videos/Adbranzia%20%231.mp4",
+    thumbnailUrl: "/images/thumb-adbranzia-1.jpg",
+    aspectRatio: "9:16",
+    duration: "1:04",
+    languages: ["English"]
+  },
+  {
+    id: "client-007",
+    title: "Adbranzia Brand Campaign #2",
+    description: "Dynamic AI-assisted client promo built for conversion and cross-platform marketing impact.",
+    category: "Client Work",
+    videoUrl: "/videos/Adbranzia%20%232%20.mp4.mp4",
+    thumbnailUrl: "/images/thumb-adbranzia-2.jpg",
+    aspectRatio: "9:16",
+    duration: "1:00",
+    languages: ["English"]
   }
 ];
