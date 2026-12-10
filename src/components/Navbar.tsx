@@ -17,7 +17,6 @@ const NAV_LINKS = [
   { href: "/work", label: "Our Work" },
   { href: "#services", label: "Services", hasDropdown: true },
   { href: "/about", label: "About" },
-  { href: "#pricing", label: "Pricing", hasDropdown: true },
   { href: "/insights", label: "Insights" },
 ];
 

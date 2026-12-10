@@ -16,7 +16,6 @@ import EducationalServices from "@/components/EducationalServices";
 import EducationalGallery from "@/components/EducationalGallery";
 import MultilingualServices from "@/components/MultilingualServices";
 import PostersShowcase from "@/components/PostersShowcase";
-import Pricing from "@/components/Pricing";
 import Founders from "@/components/Founders";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -76,9 +75,6 @@ export default function Home() {
       <ClipPathScrollReveal shape="polygon">
         <IdeationProcess />
       </ClipPathScrollReveal>
-
-      {/* 9. Pricing Section: 1200-2000 Per Reel Plan + Additional Enterprise Plan */}
-      <Pricing />
 
       {/* Leadership & Story */}
       <SectionPortal chapterNumber="10 // STAGE" chapterTag="LEADERSHIP & STORY">
