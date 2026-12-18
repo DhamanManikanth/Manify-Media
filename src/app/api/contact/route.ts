@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 const DEFAULT_GOOGLE_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbzcrwYQ1dgSzHDW962hyaRPe1Frd1SQfhj3A9_8T3M4nVyI5pxlx1o8gmi3lREyBsXZ0A/exec";
+  "https://script.google.com/macros/s/AKfycbw-F_Vw4OEV8CmuRhkXAGxtEfpNt-hk3kci6ixYqp03fQJ2WaryDhNHJIkSmYLUOOLbyA/exec";
 
 export async function POST(req: Request) {
   try {
