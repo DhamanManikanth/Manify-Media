@@ -5,6 +5,7 @@ import CustomCursor from "@/components/CustomCursor";
 import SmoothScroll from "@/components/scroll/SmoothScroll";
 import ScrollProgress from "@/components/scroll/ScrollProgress";
 import BackToTop from "@/components/BackToTop";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -36,6 +37,7 @@ export default function RootLayout({
           {children}
           <BackToTop />
         </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );

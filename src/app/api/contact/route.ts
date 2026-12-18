@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 
+const DEFAULT_GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbzcrwYQ1dgSzHDW962hyaRPe1Frd1SQfhj3A9_8T3M4nVyI5pxlx1o8gmi3lREyBsXZ0A/exec";
+
 export async function POST(req: Request) {
   try {
     const body = await req.json();
@@ -7,40 +10,37 @@ export async function POST(req: Request) {
 
     const googleScriptUrl =
       process.env.GOOGLE_SCRIPT_URL ||
-      process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL;
+      process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL ||
+      DEFAULT_GOOGLE_SCRIPT_URL;
 
-    // If Google Apps Script Webhook URL is configured, forward the data
+    // Forward the inquiry to Google Apps Script Webhook
     if (googleScriptUrl) {
-      try {
-        const payload = {
-          timestamp: new Date().toISOString(),
-          name: name || "",
-          email: email || "",
-          brand: brand || "",
-          budgetRange: budgetRange || "",
-          message: message || "",
-        };
+      const payload = {
+        timestamp: new Date().toISOString(),
+        name: name || "",
+        email: email || "",
+        brand: brand || "",
+        budgetRange: budgetRange || "",
+        message: message || "",
+      };
 
-        const res = await fetch(googleScriptUrl, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(payload),
-          redirect: "follow",
-        });
+      const res = await fetch(googleScriptUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+        redirect: "follow",
+      });
 
-        if (!res.ok) {
-          console.warn("Google Sheet webhook returned non-200 status:", res.status);
-        }
-      } catch (webhookErr) {
-        console.error("Error transmitting to Google Sheets:", webhookErr);
+      if (!res.ok) {
+        const errorText = await res.text().catch(() => "");
+        console.warn("Google Sheet webhook returned non-200 status:", res.status, errorText);
+        return NextResponse.json(
+          { success: false, error: `Google Sheet webhook returned ${res.status}` },
+          { status: 502 }
+        );
       }
-    } else {
-      console.log(
-        "Form submission received (configure NEXT_PUBLIC_GOOGLE_SCRIPT_URL in .env.local to save to Google Sheets):",
-        { name, email, brand, budgetRange }
-      );
     }
 
     return NextResponse.json({
