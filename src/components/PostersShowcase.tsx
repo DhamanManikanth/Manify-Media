@@ -93,13 +93,13 @@ export default function PostersShowcase() {
               className="group rounded-xl overflow-hidden bg-[#111318] border border-white/[0.08] hover:border-white/25 transition-colors flex flex-col cursor-pointer"
             >
               {/* Poster Image Container */}
-              <div className="relative w-full aspect-[4/5] bg-black overflow-hidden">
+              <div className="relative w-full aspect-[4/5] bg-[#0a0c10] overflow-hidden">
                 <Image
                   src={poster.src}
                   alt={poster.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="object-contain transition-transform duration-500 ease-out group-hover:scale-105"
                 />
 
                 {/* Subtle Centered Expand Icon on Hover */}

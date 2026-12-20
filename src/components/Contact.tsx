@@ -173,7 +173,7 @@ export default function Contact() {
                     required
                     id="budgetRange"
                     name="budgetRange"
-                    className="w-full bg-[#101010] border border-[#262626] rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#F00016] transition-all text-sm font-mono"
+                    className="w-full bg-[#101010] border border-[#262626] rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#F00016] transition-all text-xs sm:text-sm font-mono"
                   >
                     <option value="₹1,200 – ₹5,000">₹1,200 – ₹5,000 (1-3 Test Reels)</option>
                     <option value="₹5,000 – ₹20,000">₹5,000 – ₹20,000 (Monthly Growth Pack)</option>

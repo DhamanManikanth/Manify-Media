@@ -174,9 +174,10 @@ export default function Navbar({ activeTab = "Home" }: NavbarProps) {
 
             {/* Mobile Hamburger Menu Toggle */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Mobile Menu"
-              className="lg:hidden p-2.5 rounded-full bg-[#141414] border border-white/10 text-white hover:border-[#F00016]/50 transition-colors cursor-pointer"
+              className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 rounded-full bg-[#141414] border border-white/10 text-white hover:border-[#F00016]/50 transition-colors cursor-pointer touch-manipulation"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
