@@ -24,6 +24,14 @@ const POSTERS_DATA = [
   },
   {
     id: 3,
+    title: "Minimalist — Brand Editorial",
+    shortLabel: "Minimalist Brand Editorial",
+    tagline: "Studio Portrait & Product Identity",
+    category: "Brand",
+    src: "/images/work-2.jpeg",
+  },
+  {
+    id: 4,
     title: "Minimalist Hair Mask — Splash Ad",
     shortLabel: "Minimalist Splash Ad",
     tagline: "Stop-The-Scroll Product Creative",
@@ -31,12 +39,20 @@ const POSTERS_DATA = [
     src: "/images/work-4.png",
   },
   {
-    id: 4,
+    id: 5,
     title: "Minimalist Hair Mask — Botanical Ad",
     shortLabel: "Minimalist Botanical Ad",
     tagline: "Studio Lighting & Brand Identity",
     category: "Product Ad",
     src: "/images/work-5.png",
+  },
+  {
+    id: 6,
+    title: "Minimalist — Campaign Key Visual",
+    shortLabel: "Minimalist Key Visual",
+    tagline: "High-Conversion Brand Showcase",
+    category: "Brand",
+    src: "/images/work-6.jpeg",
   },
 ];
 
