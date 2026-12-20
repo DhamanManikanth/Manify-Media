@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { Smartphone, VolumeX, Volume2, Sparkles, CheckCircle2, Play, Pause } from "lucide-react";
 import { audio } from "@/lib/audioManager";
@@ -197,9 +197,33 @@ interface VideoPlayerCardProps {
 }
 
 function VideoPlayerCard({ data, isCenter = false }: VideoPlayerCardProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(true);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  // Only load & play when actually visible in the viewport (prevents hidden duplicate downloads)
+  useEffect(() => {
+    const el = containerRef.current;
+    const vid = videoRef.current;
+    if (!el || !vid) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            vid.play().catch(() => {});
+          } else {
+            vid.pause();
+          }
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const togglePlay = () => {
     if (!videoRef.current) return;
@@ -229,6 +253,7 @@ function VideoPlayerCard({ data, isCenter = false }: VideoPlayerCardProps) {
 
   return (
     <div 
+      ref={containerRef}
       onClick={togglePlay}
       className="relative w-full h-full bg-black group select-none cursor-pointer"
     >
@@ -237,11 +262,10 @@ function VideoPlayerCard({ data, isCenter = false }: VideoPlayerCardProps) {
         ref={videoRef}
         src={data.videoUrl}
         poster={data.posterUrl}
-        autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         className="w-full h-full object-cover"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}

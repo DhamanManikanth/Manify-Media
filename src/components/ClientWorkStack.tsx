@@ -336,7 +336,7 @@ function ProjectCard({
             poster={project.thumbnailUrl}
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             className="w-full h-full object-cover"
             onPlay={() => {
               if (currentlyPlayingId !== project.id) {

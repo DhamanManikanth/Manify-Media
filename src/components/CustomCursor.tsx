@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export default function CustomCursor() {
@@ -8,6 +8,9 @@ export default function CustomCursor() {
   const [isClicked, setIsClicked] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  const isVisibleRef = useRef(false);
+  const isPointerRef = useRef(false);
 
   // Smooth springs for fluid, physics-based outer ring trailing
   const mouseX = useMotionValue(-100);
@@ -26,31 +29,36 @@ export default function CustomCursor() {
     }
 
     const handleMouseMove = (e: MouseEvent) => {
-      setIsVisible(true);
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true;
+        setIsVisible(true);
+      }
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
 
-      const target = e.target as HTMLElement;
+      const target = e.target as HTMLElement | null;
       if (!target) return;
 
-      const isClickable =
-        window.getComputedStyle(target).cursor === "pointer" ||
-        target.tagName.toLowerCase() === "a" ||
-        target.tagName.toLowerCase() === "button" ||
-        target.tagName.toLowerCase() === "input" ||
-        target.tagName.toLowerCase() === "textarea" ||
-        target.tagName.toLowerCase() === "select" ||
-        target.closest("a") !== null ||
-        target.closest("button") !== null ||
-        target.closest("[role='button']") !== null;
+      const isClickable = Boolean(
+        target.closest("a, button, input, textarea, select, [role='button'], .cursor-pointer")
+      );
 
-      setIsPointer(isClickable);
+      if (isClickable !== isPointerRef.current) {
+        isPointerRef.current = isClickable;
+        setIsPointer(isClickable);
+      }
     };
 
     const handleMouseDown = () => setIsClicked(true);
     const handleMouseUp = () => setIsClicked(false);
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
+    const handleMouseLeave = () => {
+      isVisibleRef.current = false;
+      setIsVisible(false);
+    };
+    const handleMouseEnter = () => {
+      isVisibleRef.current = true;
+      setIsVisible(true);
+    };
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("mousedown", handleMouseDown, { passive: true });

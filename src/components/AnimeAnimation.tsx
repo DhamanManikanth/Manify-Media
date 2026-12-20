@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { PortfolioVideo } from "@/data/portfolio";
 import VideoModal from "./VideoModal";
@@ -262,9 +262,33 @@ interface AnimeVideoCardProps {
 }
 
 function AnimeVideoCard({ data, isCenter = false, onOpenModal }: AnimeVideoCardProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(true);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  // Lazy load and play only when visible in viewport
+  useEffect(() => {
+    const el = containerRef.current;
+    const vid = videoRef.current;
+    if (!el || !vid) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            vid.play().catch(() => {});
+          } else {
+            vid.pause();
+          }
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const togglePlay = () => {
     if (!videoRef.current) return;
@@ -307,19 +331,19 @@ function AnimeVideoCard({ data, isCenter = false, onOpenModal }: AnimeVideoCardP
 
   return (
     <div
+      ref={containerRef}
       onClick={togglePlay}
       className="relative w-full h-full bg-black group select-none cursor-pointer"
     >
-      {/* 1. AUTOPLAYING VIDEO ELEMENT - NO CLICK REQUIRED */}
+      {/* 1. LAZY AUTOPLAYING VIDEO ELEMENT */}
       <video
         ref={videoRef}
         src={data.videoUrl}
         poster={data.posterUrl}
-        autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         className="w-full h-full object-cover"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}

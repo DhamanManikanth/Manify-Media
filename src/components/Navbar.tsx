@@ -13,9 +13,9 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { href: "/", label: "Home", isHome: true },
-  { href: "#why-ai", label: "Why Us" },
-  { href: "/work", label: "Our Work" },
-  { href: "#services", label: "Services", hasDropdown: true },
+  { href: "/#why-ai", label: "Why Us" },
+  { href: "/#our-work", label: "Our Work" },
+  { href: "/#services", label: "Services", hasDropdown: true },
   { href: "/about", label: "About" },
   { href: "/insights", label: "Insights" },
 ];
@@ -48,11 +48,42 @@ export default function Navbar({ activeTab = "Home" }: NavbarProps) {
   }, []);
 
   const handleLogoClick = (e: React.MouseEvent) => {
-    e.preventDefault();
+    if (typeof window !== "undefined" && window.location.pathname === "/") {
+      e.preventDefault();
+      setMobileMenuOpen(false);
+      scrollToTop();
+      if (window.location.hash) {
+        window.history.pushState(null, "", "/");
+      }
+    } else {
+      setMobileMenuOpen(false);
+    }
+  };
+
+  const handleNavClick = (e: React.MouseEvent, href: string, isHome?: boolean) => {
+    if (isHome) {
+      handleLogoClick(e);
+      return;
+    }
+
     setMobileMenuOpen(false);
-    scrollToTop();
-    if (typeof window !== "undefined" && window.location.hash) {
-      window.history.pushState(null, "", "/");
+
+    if (typeof window === "undefined") return;
+
+    const hashIndex = href.indexOf("#");
+    if (hashIndex !== -1 && window.location.pathname === "/") {
+      const targetId = href.slice(hashIndex + 1);
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        const lenis = (window as unknown as { __lenis?: { scrollTo: (el: HTMLElement, opts?: { offset?: number; duration?: number }) => void } }).__lenis;
+        if (lenis) {
+          lenis.scrollTo(targetEl, { offset: -70, duration: 1.0 });
+        } else {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        window.history.pushState(null, "", `#${targetId}`);
+      }
     }
   };
 
@@ -99,7 +130,7 @@ export default function Navbar({ activeTab = "Home" }: NavbarProps) {
                 <Link
                   key={link.label}
                   href={link.href}
-                  onClick={link.isHome ? handleLogoClick : () => setMobileMenuOpen(false)}
+                  onClick={(e) => handleNavClick(e, link.href, link.isHome)}
                   onMouseEnter={() => setHoveredIdx(idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
                   className={`relative py-1 text-sm font-medium transition-colors flex items-center gap-1.5 ${
@@ -167,7 +198,7 @@ export default function Navbar({ activeTab = "Home" }: NavbarProps) {
               <Link
                 key={link.label}
                 href={link.href}
-                onClick={link.isHome ? handleLogoClick : () => setMobileMenuOpen(false)}
+                onClick={(e) => handleNavClick(e, link.href, link.isHome)}
                 className="text-base font-semibold text-white/90 hover:text-white py-2 flex items-center justify-between border-b border-white/5"
               >
                 <span>{link.label}</span>
