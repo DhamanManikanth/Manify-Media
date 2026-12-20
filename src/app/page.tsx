@@ -6,7 +6,6 @@ import WhyChooseAI from "@/components/WhyChooseAI";
 import ClientWorkStack from "@/components/ClientWorkStack";
 import CostCalculator from "@/components/CostCalculator";
 import VerticalVideoReveal from "@/components/VerticalVideoReveal";
-import PinnedShowcase from "@/components/scroll/PinnedShowcase";
 import BrandCinemaPortfolio from "@/components/BrandCinemaPortfolio";
 import IdeationProcess from "@/components/IdeationProcess";
 import ClipPathScrollReveal from "@/components/ClipPathScrollReveal";
@@ -42,9 +41,6 @@ export default function Home() {
 
       {/* 5. Vertical Videos: 3-Video Reveal with Working Audio Unmute & Sample Work Tags */}
       <VerticalVideoReveal />
-
-      {/* Pinned Scrubbed Section: 3-Phase Neural Pipeline */}
-      <PinnedShowcase />
 
       {/* 6. Long-Form Brand Cinema Portfolio Showcase */}
       <BrandCinemaPortfolio />
